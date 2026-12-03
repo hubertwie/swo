@@ -1,0 +1,673 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:       20 LCs used as LUT4 only
+Info:       64 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:       34 LCs used as DFF only
+Info: Packing carries..
+Info:        0 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        0 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting CLK$SB_IO_IN (fanout 98)
+Info: promoting $PACKER_GND_NET (fanout 1)
+Info: Constraining chains...
+Info:        0 LCs used to legalise carry chains.
+Info: Checksum: 0x4208a4ca
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:     120/   5280     2%
+Info: 	        ICESTORM_RAM:       0/     30     0%
+Info: 	               SB_IO:       3/     39     7%
+Info: 	               SB_GB:       2/      8    25%
+Info: 	        ICESTORM_PLL:       0/      1     0%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+Info: 	        ICESTORM_DSP:       1/      8    12%
+Info: 	      ICESTORM_HFOSC:       0/      1     0%
+Info: 	      ICESTORM_LFOSC:       0/      1     0%
+Info: 	              SB_I2C:       0/      2     0%
+Info: 	              SB_SPI:       0/      2     0%
+Info: 	              IO_I3C:       0/      2     0%
+Info: 	         SB_LEDDA_IP:       0/      1     0%
+Info: 	         SB_RGBA_DRV:       0/      1     0%
+Info: 	      ICESTORM_SPRAM:       0/      4     0%
+Info: 	      SB_FILTER_50NS:       0/      2     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 91 cells, random placement wirelen = 3327.
+Info:     at initial placer iter 0, wirelen = 66
+Info:     at initial placer iter 1, wirelen = 66
+Info:     at initial placer iter 2, wirelen = 66
+Info:     at initial placer iter 3, wirelen = 66
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type SB_GB: wirelen solved = 66, spread = 66, legal = 72; time = 0.00s
+Info:     at iteration #1, type ICESTORM_DSP: wirelen solved = 104, spread = 104, legal = 285; time = 0.00s
+Info:     at iteration #1, type ICESTORM_LC: wirelen solved = 121, spread = 347, legal = 350; time = 0.01s
+Info:     at iteration #1, type ALL: wirelen solved = 67, spread = 324, legal = 446; time = 0.00s
+Info:     at iteration #2, type SB_GB: wirelen solved = 439, spread = 439, legal = 446; time = 0.00s
+Info:     at iteration #2, type ICESTORM_DSP: wirelen solved = 284, spread = 284, legal = 446; time = 0.00s
+Info:     at iteration #2, type ICESTORM_LC: wirelen solved = 121, spread = 284, legal = 297; time = 0.02s
+Info:     at iteration #2, type ALL: wirelen solved = 35, spread = 244, legal = 461; time = 0.01s
+Info:     at iteration #3, type SB_GB: wirelen solved = 456, spread = 456, legal = 466; time = 0.00s
+Info:     at iteration #3, type ICESTORM_DSP: wirelen solved = 300, spread = 300, legal = 466; time = 0.00s
+Info:     at iteration #3, type ICESTORM_LC: wirelen solved = 131, spread = 302, legal = 308; time = 0.00s
+Info:     at iteration #3, type ALL: wirelen solved = 50, spread = 206, legal = 439; time = 0.02s
+Info:     at iteration #4, type SB_GB: wirelen solved = 436, spread = 436, legal = 439; time = 0.04s
+Info:     at iteration #4, type ICESTORM_DSP: wirelen solved = 277, spread = 277, legal = 439; time = 0.00s
+Info:     at iteration #4, type ICESTORM_LC: wirelen solved = 135, spread = 273, legal = 285; time = 0.00s
+Info:     at iteration #4, type ALL: wirelen solved = 64, spread = 220, legal = 593; time = 0.00s
+Info:     at iteration #5, type SB_GB: wirelen solved = 589, spread = 589, legal = 593; time = 0.00s
+Info:     at iteration #5, type ICESTORM_DSP: wirelen solved = 238, spread = 238, legal = 428; time = 0.00s
+Info:     at iteration #5, type ICESTORM_LC: wirelen solved = 151, spread = 260, legal = 310; time = 0.00s
+Info:     at iteration #5, type ALL: wirelen solved = 74, spread = 203, legal = 355; time = 0.00s
+Info:     at iteration #6, type SB_GB: wirelen solved = 350, spread = 350, legal = 355; time = 0.00s
+Info:     at iteration #6, type ICESTORM_DSP: wirelen solved = 228, spread = 228, legal = 517; time = 0.00s
+Info:     at iteration #6, type ICESTORM_LC: wirelen solved = 188, spread = 252, legal = 326; time = 0.00s
+Info:     at iteration #6, type ALL: wirelen solved = 91, spread = 198, legal = 410; time = 0.00s
+Info:     at iteration #7, type SB_GB: wirelen solved = 407, spread = 407, legal = 410; time = 0.00s
+Info:     at iteration #7, type ICESTORM_DSP: wirelen solved = 230, spread = 230, legal = 410; time = 0.00s
+Info:     at iteration #7, type ICESTORM_LC: wirelen solved = 152, spread = 256, legal = 298; time = 0.00s
+Info:     at iteration #7, type ALL: wirelen solved = 94, spread = 210, legal = 577; time = 0.00s
+Info:     at iteration #8, type SB_GB: wirelen solved = 574, spread = 574, legal = 577; time = 0.00s
+Info:     at iteration #8, type ICESTORM_DSP: wirelen solved = 239, spread = 239, legal = 412; time = 0.00s
+Info:     at iteration #8, type ICESTORM_LC: wirelen solved = 154, spread = 257, legal = 305; time = 0.00s
+Info:     at iteration #8, type ALL: wirelen solved = 93, spread = 193, legal = 409; time = 0.01s
+Info:     at iteration #9, type SB_GB: wirelen solved = 406, spread = 406, legal = 409; time = 0.00s
+Info:     at iteration #9, type ICESTORM_DSP: wirelen solved = 239, spread = 239, legal = 409; time = 0.00s
+Info:     at iteration #9, type ICESTORM_LC: wirelen solved = 155, spread = 255, legal = 301; time = 0.00s
+Info:     at iteration #9, type ALL: wirelen solved = 85, spread = 163, legal = 387; time = 0.00s
+Info:     at iteration #10, type SB_GB: wirelen solved = 385, spread = 385, legal = 387; time = 0.00s
+Info:     at iteration #10, type ICESTORM_DSP: wirelen solved = 212, spread = 212, legal = 547; time = 0.00s
+Info:     at iteration #10, type ICESTORM_LC: wirelen solved = 213, spread = 265, legal = 350; time = 0.01s
+Info:     at iteration #10, type ALL: wirelen solved = 86, spread = 272, legal = 522; time = 0.01s
+Info: HeAP Placer Time: 0.23s
+Info:   of which solving equations: 0.10s
+Info:   of which spreading cells: 0.06s
+Info:   of which strict legalisation: 0.02s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 79, wirelen = 355
+Info:   at iteration #5: temp = 0.000000, timing cost = 82, wirelen = 213
+Info:   at iteration #10: temp = 0.000000, timing cost = 65, wirelen = 196
+Info:   at iteration #15: temp = 0.000000, timing cost = 63, wirelen = 190
+Info:   at iteration #18: temp = 0.000000, timing cost = 66, wirelen = 188 
+Info: SA placement time 0.13s
+
+Info: Max frequency for clock 'CLK$SB_IO_IN_$glb_clk': 71.10 MHz (PASS at 12.00 MHz)
+
+Info: Clock '$PACKER_GND_NET_$glb_clk' has no interior paths
+
+Info: Max delay <async>                          -> posedge CLK$SB_IO_IN_$glb_clk   : 4.01 ns
+Info: Max delay posedge $PACKER_GND_NET_$glb_clk -> posedge CLK$SB_IO_IN_$glb_clk   : 13.47 ns
+Info: Max delay posedge CLK$SB_IO_IN_$glb_clk    -> <async>                         : 4.43 ns
+Info: Max delay posedge CLK$SB_IO_IN_$glb_clk    -> posedge $PACKER_GND_NET_$glb_clk: 6.91 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 69268,  69803) |**** 
+Info: [ 69803,  70338) |**** 
+Info: [ 70338,  70873) |**** 
+Info: [ 70873,  71408) |**** 
+Info: [ 71408,  71943) |** 
+Info: [ 71943,  72478) |**** 
+Info: [ 72478,  73013) |****** 
+Info: [ 73013,  73548) |**** 
+Info: [ 73548,  74083) |** 
+Info: [ 74083,  74618) |** 
+Info: [ 74618,  75153) |**** 
+Info: [ 75153,  75688) |**** 
+Info: [ 75688,  76223) |***** 
+Info: [ 76223,  76758) |***** 
+Info: [ 76758,  77293) |** 
+Info: [ 77293,  77828) |***** 
+Info: [ 77828,  78363) |********* 
+Info: [ 78363,  78898) |******************************* 
+Info: [ 78898,  79433) |************************************************* 
+Info: [ 79433,  79968) |***************** 
+Info: Checksum: 0xa2a24bd6
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 316 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:        361 |       26        308 |   26   308 |         0|       0.48       0.48|
+Info: Routing complete.
+Info: Router1 time 0.48s
+Info: Checksum: 0x86ceab51
+
+Info: Critical path report for clock 'CLK$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source acc_SB_DFFSR_Q_31_D_SB_LUT4_O_LC.O
+Info:    routing  1.76  3.15 Net acc[0] (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_31_D_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.61  3.76 Source acc_SB_DFFSR_Q_31_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  3.76 Net acc_SB_DFFSR_Q_30_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_30_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  4.04 Source acc_SB_DFFSR_Q_30_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.04 Net acc_SB_DFFSR_Q_29_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_29_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  4.32 Source acc_SB_DFFSR_Q_29_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.32 Net acc_SB_DFFSR_Q_28_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_28_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  4.59 Source acc_SB_DFFSR_Q_28_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.59 Net acc_SB_DFFSR_Q_27_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_27_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  4.87 Source acc_SB_DFFSR_Q_27_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.87 Net acc_SB_DFFSR_Q_26_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_26_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  5.15 Source acc_SB_DFFSR_Q_26_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  5.15 Net acc_SB_DFFSR_Q_25_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_25_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  5.43 Source acc_SB_DFFSR_Q_25_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  5.43 Net acc_SB_DFFSR_Q_24_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_24_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  5.71 Source acc_SB_DFFSR_Q_24_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.56  6.26 Net acc_SB_DFFSR_Q_23_D_SB_LUT4_O_I3 (23,4) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_23_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  6.54 Source acc_SB_DFFSR_Q_23_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  6.54 Net acc_SB_DFFSR_Q_22_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_22_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  6.82 Source acc_SB_DFFSR_Q_22_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  6.82 Net acc_SB_DFFSR_Q_21_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_21_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  7.10 Source acc_SB_DFFSR_Q_21_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.10 Net acc_SB_DFFSR_Q_20_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_20_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  7.37 Source acc_SB_DFFSR_Q_20_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.37 Net acc_SB_DFFSR_Q_19_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_19_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  7.65 Source acc_SB_DFFSR_Q_19_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.65 Net acc_SB_DFFSR_Q_18_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_18_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  7.93 Source acc_SB_DFFSR_Q_18_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.93 Net acc_SB_DFFSR_Q_17_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_17_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  8.21 Source acc_SB_DFFSR_Q_17_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  8.21 Net acc_SB_DFFSR_Q_16_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_16_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  8.49 Source acc_SB_DFFSR_Q_16_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.56  9.04 Net acc_SB_DFFSR_Q_15_D_SB_LUT4_O_I3 (23,5) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_15_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  9.32 Source acc_SB_DFFSR_Q_15_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  9.32 Net acc_SB_DFFSR_Q_14_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_14_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  9.60 Source acc_SB_DFFSR_Q_14_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  9.60 Net acc_SB_DFFSR_Q_13_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_13_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  9.88 Source acc_SB_DFFSR_Q_13_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  9.88 Net acc_SB_DFFSR_Q_12_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_12_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.15 Source acc_SB_DFFSR_Q_12_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  10.15 Net acc_SB_DFFSR_Q_11_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_11_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.43 Source acc_SB_DFFSR_Q_11_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  10.43 Net acc_SB_DFFSR_Q_10_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_10_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.71 Source acc_SB_DFFSR_Q_10_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  10.71 Net acc_SB_DFFSR_Q_9_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_9_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.99 Source acc_SB_DFFSR_Q_9_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  10.99 Net acc_SB_DFFSR_Q_8_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_8_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  11.27 Source acc_SB_DFFSR_Q_8_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.56  11.82 Net acc_SB_DFFSR_Q_7_D_SB_LUT4_O_I3 (23,6) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_7_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  12.10 Source acc_SB_DFFSR_Q_7_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  12.10 Net acc_SB_DFFSR_Q_6_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_6_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  12.38 Source acc_SB_DFFSR_Q_6_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  12.38 Net acc_SB_DFFSR_Q_5_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_5_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  12.66 Source acc_SB_DFFSR_Q_5_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  12.66 Net acc_SB_DFFSR_Q_4_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_4_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  12.93 Source acc_SB_DFFSR_Q_4_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  12.93 Net acc_SB_DFFSR_Q_3_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_3_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  13.21 Source acc_SB_DFFSR_Q_3_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  13.21 Net acc_SB_DFFSR_Q_2_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_2_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  13.49 Source acc_SB_DFFSR_Q_2_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  13.49 Net acc_SB_DFFSR_Q_1_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_1_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  13.77 Source acc_SB_DFFSR_Q_1_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.66  14.43 Net acc_SB_DFFSR_Q_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_D_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      setup  0.82  15.25 Source acc_SB_DFFSR_Q_D_SB_LUT4_O_LC.I3
+Info: 11.16 ns logic, 4.09 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge CLK$SB_IO_IN_$glb_clk':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source WE$sb_io.D_IN_0
+Info:    routing  2.41  2.41 Net WE$SB_IO_IN (23,0) -> (23,3)
+Info:                          Sink zeruj_r_SB_DFF_Q_DFFLC.I0
+Info:                          Defined in:
+Info:                               top_pomiar.v:11.17-11.19
+Info:      setup  1.23  3.64 Source zeruj_r_SB_DFF_Q_DFFLC.I0
+Info: 1.23 ns logic, 2.41 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $PACKER_GND_NET_$glb_clk' -> 'posedge CLK$SB_IO_IN_$glb_clk':
+Info:       type curr  total name
+Info:   clk-to-q  0.10  0.10 Source genblk1.u.x_SB_MAC16_B_DSP.O_0
+Info:    routing  2.95  3.05 Net genblk1.u.x_SB_MAC16_B_O[1] (25,5) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_31_D_SB_LUT4_O_LC.I1
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.68  3.73 Source acc_SB_DFFSR_Q_31_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  3.73 Net acc_SB_DFFSR_Q_30_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_30_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  4.01 Source acc_SB_DFFSR_Q_30_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.01 Net acc_SB_DFFSR_Q_29_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_29_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  4.28 Source acc_SB_DFFSR_Q_29_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.28 Net acc_SB_DFFSR_Q_28_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_28_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  4.56 Source acc_SB_DFFSR_Q_28_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.56 Net acc_SB_DFFSR_Q_27_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_27_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  4.84 Source acc_SB_DFFSR_Q_27_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.84 Net acc_SB_DFFSR_Q_26_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_26_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  5.12 Source acc_SB_DFFSR_Q_26_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  5.12 Net acc_SB_DFFSR_Q_25_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_25_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  5.39 Source acc_SB_DFFSR_Q_25_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  5.39 Net acc_SB_DFFSR_Q_24_D_SB_LUT4_O_I3 (23,4) -> (23,4)
+Info:                          Sink acc_SB_DFFSR_Q_24_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  5.67 Source acc_SB_DFFSR_Q_24_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.56  6.23 Net acc_SB_DFFSR_Q_23_D_SB_LUT4_O_I3 (23,4) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_23_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  6.51 Source acc_SB_DFFSR_Q_23_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  6.51 Net acc_SB_DFFSR_Q_22_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_22_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  6.78 Source acc_SB_DFFSR_Q_22_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  6.78 Net acc_SB_DFFSR_Q_21_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_21_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  7.06 Source acc_SB_DFFSR_Q_21_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.06 Net acc_SB_DFFSR_Q_20_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_20_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  7.34 Source acc_SB_DFFSR_Q_20_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.34 Net acc_SB_DFFSR_Q_19_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_19_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  7.62 Source acc_SB_DFFSR_Q_19_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.62 Net acc_SB_DFFSR_Q_18_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_18_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  7.90 Source acc_SB_DFFSR_Q_18_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.90 Net acc_SB_DFFSR_Q_17_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_17_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.28  8.18 Source acc_SB_DFFSR_Q_17_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  8.18 Net acc_SB_DFFSR_Q_16_D_SB_LUT4_O_I3 (23,5) -> (23,5)
+Info:                          Sink acc_SB_DFFSR_Q_16_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  8.45 Source acc_SB_DFFSR_Q_16_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.56  9.01 Net acc_SB_DFFSR_Q_15_D_SB_LUT4_O_I3 (23,5) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_15_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  9.29 Source acc_SB_DFFSR_Q_15_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  9.29 Net acc_SB_DFFSR_Q_14_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_14_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  9.56 Source acc_SB_DFFSR_Q_14_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  9.56 Net acc_SB_DFFSR_Q_13_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_13_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  9.84 Source acc_SB_DFFSR_Q_13_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  9.84 Net acc_SB_DFFSR_Q_12_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_12_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.12 Source acc_SB_DFFSR_Q_12_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  10.12 Net acc_SB_DFFSR_Q_11_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_11_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.40 Source acc_SB_DFFSR_Q_11_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  10.40 Net acc_SB_DFFSR_Q_10_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_10_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.68 Source acc_SB_DFFSR_Q_10_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  10.68 Net acc_SB_DFFSR_Q_9_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_9_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.95 Source acc_SB_DFFSR_Q_9_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  10.95 Net acc_SB_DFFSR_Q_8_D_SB_LUT4_O_I3 (23,6) -> (23,6)
+Info:                          Sink acc_SB_DFFSR_Q_8_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  11.23 Source acc_SB_DFFSR_Q_8_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.56  11.79 Net acc_SB_DFFSR_Q_7_D_SB_LUT4_O_I3 (23,6) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_7_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  12.07 Source acc_SB_DFFSR_Q_7_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  12.07 Net acc_SB_DFFSR_Q_6_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_6_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  12.35 Source acc_SB_DFFSR_Q_6_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  12.35 Net acc_SB_DFFSR_Q_5_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_5_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  12.62 Source acc_SB_DFFSR_Q_5_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  12.62 Net acc_SB_DFFSR_Q_4_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_4_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  12.90 Source acc_SB_DFFSR_Q_4_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  12.90 Net acc_SB_DFFSR_Q_3_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_3_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  13.18 Source acc_SB_DFFSR_Q_3_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  13.18 Net acc_SB_DFFSR_Q_2_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_2_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  13.46 Source acc_SB_DFFSR_Q_2_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  13.46 Net acc_SB_DFFSR_Q_1_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_1_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  13.73 Source acc_SB_DFFSR_Q_1_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.66  14.40 Net acc_SB_DFFSR_Q_D_SB_LUT4_O_I3 (23,7) -> (23,7)
+Info:                          Sink acc_SB_DFFSR_Q_D_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               mac.v:20.31-20.44
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      setup  0.82  15.22 Source acc_SB_DFFSR_Q_D_SB_LUT4_O_LC.I3
+Info: 9.94 ns logic, 5.28 ns routing
+
+Info: Critical path report for cross-domain path 'posedge CLK$SB_IO_IN_$glb_clk' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source WY_SB_DFF_Q_D_SB_LUT4_O_LC.O
+Info:    routing  3.06  4.45 Net WY$SB_IO_OUT (22,5) -> (22,0)
+Info:                          Sink WY$sb_io.D_OUT_0
+Info:                          Defined in:
+Info:                               top_pomiar.v:12.17-12.19
+Info: 1.39 ns logic, 3.06 ns routing
+
+Info: Critical path report for cross-domain path 'posedge CLK$SB_IO_IN_$glb_clk' -> 'posedge $PACKER_GND_NET_$glb_clk':
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source genblk1.u.w_SB_DFF_Q_4_D_SB_LUT4_O_I3_SB_DFF_Q_D_SB_LUT4_O_LC.O
+Info:    routing  1.76  3.15 Net lfsr_w_SB_DFF_Q_3_D_SB_LUT4_O_I3_SB_DFF_Q_D_SB_DFF_Q_D[0] (23,3) -> (24,3)
+Info:                          Sink genblk1.u.w_SB_DFF_Q_4_D_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  4.03 Source genblk1.u.w_SB_DFF_Q_4_D_SB_LUT4_O_LC.O
+Info:    routing  3.06  7.08 Net genblk1.u.w_SB_DFF_Q_4_D (24,3) -> (25,5)
+Info:                          Sink genblk1.u.x_SB_MAC16_B_DSP.A_0
+Info:      setup  0.10  7.18 Source genblk1.u.x_SB_MAC16_B_DSP.A_0
+Info: 2.36 ns logic, 4.82 ns routing
+
+Info: Max frequency for clock 'CLK$SB_IO_IN_$glb_clk': 65.56 MHz (PASS at 12.00 MHz)
+
+Info: Clock '$PACKER_GND_NET_$glb_clk' has no interior paths
+
+Info: Max delay <async>                          -> posedge CLK$SB_IO_IN_$glb_clk   : 3.64 ns
+Info: Max delay posedge $PACKER_GND_NET_$glb_clk -> posedge CLK$SB_IO_IN_$glb_clk   : 15.22 ns
+Info: Max delay posedge CLK$SB_IO_IN_$glb_clk    -> <async>                         : 4.45 ns
+Info: Max delay posedge CLK$SB_IO_IN_$glb_clk    -> posedge $PACKER_GND_NET_$glb_clk: 7.18 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 68079,  68643) |***+
+Info: [ 68643,  69207) |**+
+Info: [ 69207,  69771) |**+
+Info: [ 69771,  70335) |*+
+Info: [ 70335,  70899) |*+
+Info: [ 70899,  71463) |**+
+Info: [ 71463,  72027) |**+
+Info: [ 72027,  72591) |**+
+Info: [ 72591,  73155) |**+
+Info: [ 73155,  73719) |*+
+Info: [ 73719,  74283) |**+
+Info: [ 74283,  74847) |**+
+Info: [ 74847,  75411) |**+
+Info: [ 75411,  75975) |*+
+Info: [ 75975,  76539) |***+
+Info: [ 76539,  77103) |**+
+Info: [ 77103,  77667) |**+
+Info: [ 77667,  78231) |**+
+Info: [ 78231,  78795) |****+
+Info: [ 78795,  79359) |************************************************************ 
+1 warning, 0 errors
+
+Info: Program finished normally.

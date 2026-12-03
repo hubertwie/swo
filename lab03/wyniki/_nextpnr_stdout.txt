@@ -1,0 +1,2 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+1 warning, 0 errors

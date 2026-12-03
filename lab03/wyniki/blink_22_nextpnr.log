@@ -1,0 +1,318 @@
+Info: constrained 'CLK' to bel 'X12/Y31/io1'
+Info: constrained 'BTN_N' to bel 'X16/Y0/io0'
+Info: constrained 'LEDR_N' to bel 'X17/Y0/io0'
+Info: constrained 'LEDG_N' to bel 'X13/Y31/io0'
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:        2 LCs used as LUT4 only
+Info:       22 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:        0 LCs used as DFF only
+Info: Packing carries..
+Info:        0 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        0 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting CLK$SB_IO_IN (fanout 22)
+Info: Constraining chains...
+Info:        1 LCs used to legalise carry chains.
+Info: Checksum: 0xfd0eff06
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:      27/   5280     0%
+Info: 	        ICESTORM_RAM:       0/     30     0%
+Info: 	               SB_IO:       4/     39    10%
+Info: 	               SB_GB:       1/      8    12%
+Info: 	        ICESTORM_PLL:       0/      1     0%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+Info: 	        ICESTORM_DSP:       0/      8     0%
+Info: 	      ICESTORM_HFOSC:       0/      1     0%
+Info: 	      ICESTORM_LFOSC:       0/      1     0%
+Info: 	              SB_I2C:       0/      2     0%
+Info: 	              SB_SPI:       0/      2     0%
+Info: 	              IO_I3C:       0/      2     0%
+Info: 	         SB_LEDDA_IP:       0/      1     0%
+Info: 	         SB_RGBA_DRV:       0/      1     0%
+Info: 	      ICESTORM_SPRAM:       0/      4     0%
+Info: 	      SB_FILTER_50NS:       0/      2     0%
+
+Info: Placed 4 cells based on constraints.
+Info: Creating initial analytic placement for 5 cells, random placement wirelen = 210.
+Info:     at initial placer iter 0, wirelen = 43
+Info:     at initial placer iter 1, wirelen = 44
+Info:     at initial placer iter 2, wirelen = 44
+Info:     at initial placer iter 3, wirelen = 44
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type ICESTORM_LC: wirelen solved = 44, spread = 47, legal = 49; time = 0.00s
+Info:     at iteration #1, type SB_GB: wirelen solved = 49, spread = 49, legal = 49; time = 0.00s
+Info:     at iteration #1, type ALL: wirelen solved = 46, spread = 48, legal = 52; time = 0.00s
+Info: HeAP Placer Time: 0.01s
+Info:   of which solving equations: 0.00s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 6, wirelen = 52
+Info:   at iteration #5: temp = 0.000000, timing cost = 8, wirelen = 47
+Info:   at iteration #5: temp = 0.000000, timing cost = 8, wirelen = 47 
+Info: SA placement time 0.01s
+
+Info: Max frequency for clock 'CLK$SB_IO_IN_$glb_clk': 91.15 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                       -> <async>: 10.09 ns
+Info: Max delay posedge CLK$SB_IO_IN_$glb_clk -> <async>: 10.29 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 72362,  72712) |*** 
+Info: [ 72712,  73062) |** 
+Info: [ 73062,  73412) |** 
+Info: [ 73412,  73762) |*** 
+Info: [ 73762,  74112) |** 
+Info: [ 74112,  74462) |** 
+Info: [ 74462,  74812) |* 
+Info: [ 74812,  75162) |** 
+Info: [ 75162,  75512) |** 
+Info: [ 75512,  75862) |*** 
+Info: [ 75862,  76212) |*** 
+Info: [ 76212,  76562) |** 
+Info: [ 76562,  76912) |* 
+Info: [ 76912,  77262) |** 
+Info: [ 77262,  77612) |** 
+Info: [ 77612,  77962) |*** 
+Info: [ 77962,  78312) |** 
+Info: [ 78312,  78662) |** 
+Info: [ 78662,  79012) |* 
+Info: [ 79012,  79362) |*** 
+Info: Checksum: 0x054e82b2
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 75 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:         75 |        0         57 |    0    57 |         0|       0.02       0.02|
+Info: Routing complete.
+Info: Router1 time 0.02s
+Info: Checksum: 0x7335b968
+
+Info: Critical path report for clock 'CLK$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source licznik_SB_DFF_Q_21_D_SB_LUT4_O_LC.O
+Info:    routing  1.76  3.15 Net licznik[0] (14,2) -> (13,1)
+Info:                          Sink $nextpnr_ICESTORM_LC_0.I1
+Info:                          Defined in:
+Info:                               blink.v:16.20-16.27
+Info:      logic  0.68  3.83 Source $nextpnr_ICESTORM_LC_0.COUT
+Info:    routing  0.00  3.83 Net $nextpnr_ICESTORM_LC_0$O (13,1) -> (13,1)
+Info:                          Sink licznik_SB_DFF_Q_20_D_SB_LUT4_O_LC.CIN
+Info:      logic  0.28  4.10 Source licznik_SB_DFF_Q_20_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.10 Net licznik_SB_DFF_Q_19_D_SB_LUT4_O_I3 (13,1) -> (13,1)
+Info:                          Sink licznik_SB_DFF_Q_19_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  4.38 Source licznik_SB_DFF_Q_19_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.38 Net licznik_SB_DFF_Q_18_D_SB_LUT4_O_I3 (13,1) -> (13,1)
+Info:                          Sink licznik_SB_DFF_Q_18_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  4.66 Source licznik_SB_DFF_Q_18_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.66 Net licznik_SB_DFF_Q_17_D_SB_LUT4_O_I3 (13,1) -> (13,1)
+Info:                          Sink licznik_SB_DFF_Q_17_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  4.94 Source licznik_SB_DFF_Q_17_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  4.94 Net licznik_SB_DFF_Q_16_D_SB_LUT4_O_I3 (13,1) -> (13,1)
+Info:                          Sink licznik_SB_DFF_Q_16_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  5.22 Source licznik_SB_DFF_Q_16_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  5.22 Net licznik_SB_DFF_Q_15_D_SB_LUT4_O_I3 (13,1) -> (13,1)
+Info:                          Sink licznik_SB_DFF_Q_15_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  5.49 Source licznik_SB_DFF_Q_15_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  5.49 Net licznik_SB_DFF_Q_14_D_SB_LUT4_O_I3 (13,1) -> (13,1)
+Info:                          Sink licznik_SB_DFF_Q_14_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  5.77 Source licznik_SB_DFF_Q_14_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.56  6.33 Net licznik_SB_DFF_Q_13_D_SB_LUT4_O_I3 (13,1) -> (13,2)
+Info:                          Sink licznik_SB_DFF_Q_13_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  6.61 Source licznik_SB_DFF_Q_13_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  6.61 Net licznik_SB_DFF_Q_12_D_SB_LUT4_O_I3 (13,2) -> (13,2)
+Info:                          Sink licznik_SB_DFF_Q_12_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  6.88 Source licznik_SB_DFF_Q_12_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  6.88 Net licznik_SB_DFF_Q_11_D_SB_LUT4_O_I3 (13,2) -> (13,2)
+Info:                          Sink licznik_SB_DFF_Q_11_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  7.16 Source licznik_SB_DFF_Q_11_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.16 Net licznik_SB_DFF_Q_10_D_SB_LUT4_O_I3 (13,2) -> (13,2)
+Info:                          Sink licznik_SB_DFF_Q_10_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  7.44 Source licznik_SB_DFF_Q_10_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.44 Net licznik_SB_DFF_Q_9_D_SB_LUT4_O_I3 (13,2) -> (13,2)
+Info:                          Sink licznik_SB_DFF_Q_9_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  7.72 Source licznik_SB_DFF_Q_9_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  7.72 Net licznik_SB_DFF_Q_8_D_SB_LUT4_O_I3 (13,2) -> (13,2)
+Info:                          Sink licznik_SB_DFF_Q_8_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  8.00 Source licznik_SB_DFF_Q_8_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  8.00 Net licznik_SB_DFF_Q_7_D_SB_LUT4_O_I3 (13,2) -> (13,2)
+Info:                          Sink licznik_SB_DFF_Q_7_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  8.27 Source licznik_SB_DFF_Q_7_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  8.27 Net licznik_SB_DFF_Q_6_D_SB_LUT4_O_I3 (13,2) -> (13,2)
+Info:                          Sink licznik_SB_DFF_Q_6_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  8.55 Source licznik_SB_DFF_Q_6_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.56  9.11 Net licznik_SB_DFF_Q_5_D_SB_LUT4_O_I3 (13,2) -> (13,3)
+Info:                          Sink licznik_SB_DFF_Q_5_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  9.39 Source licznik_SB_DFF_Q_5_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  9.39 Net licznik_SB_DFF_Q_4_D_SB_LUT4_O_I3 (13,3) -> (13,3)
+Info:                          Sink licznik_SB_DFF_Q_4_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  9.66 Source licznik_SB_DFF_Q_4_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  9.66 Net licznik_SB_DFF_Q_3_D_SB_LUT4_O_I3 (13,3) -> (13,3)
+Info:                          Sink licznik_SB_DFF_Q_3_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  9.94 Source licznik_SB_DFF_Q_3_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  9.94 Net licznik_SB_DFF_Q_2_D_SB_LUT4_O_I3 (13,3) -> (13,3)
+Info:                          Sink licznik_SB_DFF_Q_2_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.22 Source licznik_SB_DFF_Q_2_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.00  10.22 Net licznik_SB_DFF_Q_1_D_SB_LUT4_O_I3 (13,3) -> (13,3)
+Info:                          Sink licznik_SB_DFF_Q_1_D_SB_LUT4_O_LC.CIN
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      logic  0.28  10.50 Source licznik_SB_DFF_Q_1_D_SB_LUT4_O_LC.COUT
+Info:    routing  0.66  11.16 Net licznik_SB_DFF_Q_D_SB_LUT4_O_I3 (13,3) -> (13,3)
+Info:                          Sink licznik_SB_DFF_Q_D_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               blink.v:22.20-22.31
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                               C:\Users\huber\sprzetowe_wspomaganie\oss-cad-suite-windows-x64-20261108\oss-cad-suite\bin\../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:      setup  0.82  11.98 Source licznik_SB_DFF_Q_D_SB_LUT4_O_LC.I3
+Info: 8.45 ns logic, 3.54 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> '<async>':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source BTN_N$sb_io.D_IN_0
+Info:    routing  2.95  2.95 Net BTN_N$SB_IO_IN (16,0) -> (13,4)
+Info:                          Sink LEDG_N_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               blink.v:12.17-12.22
+Info:      logic  0.87  3.83 Source LEDG_N_SB_LUT4_O_LC.O
+Info:    routing  5.45  9.28 Net LEDG_N$SB_IO_OUT (13,4) -> (13,31)
+Info:                          Sink LEDG_N$sb_io.D_OUT_0
+Info:                          Defined in:
+Info:                               blink.v:13.17-13.23
+Info: 0.87 ns logic, 8.41 ns routing
+
+Info: Critical path report for cross-domain path 'posedge CLK$SB_IO_IN_$glb_clk' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source licznik_SB_DFF_Q_3_D_SB_LUT4_O_LC.O
+Info:    routing  1.76  3.15 Net licznik[18] (13,3) -> (13,4)
+Info:                          Sink LEDG_N_SB_LUT4_O_LC.I1
+Info:                          Defined in:
+Info:                               blink.v:16.20-16.27
+Info:      logic  1.23  4.38 Source LEDG_N_SB_LUT4_O_LC.O
+Info:    routing  5.45  9.84 Net LEDG_N$SB_IO_OUT (13,4) -> (13,31)
+Info:                          Sink LEDG_N$sb_io.D_OUT_0
+Info:                          Defined in:
+Info:                               blink.v:13.17-13.23
+Info: 2.62 ns logic, 7.22 ns routing
+
+Info: Max frequency for clock 'CLK$SB_IO_IN_$glb_clk': 83.44 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                       -> <async>: 9.28 ns
+Info: Max delay posedge CLK$SB_IO_IN_$glb_clk -> <async>: 9.84 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 71349,  71750) |*** 
+Info: [ 71750,  72151) |** 
+Info: [ 72151,  72552) |**** 
+Info: [ 72552,  72953) |** 
+Info: [ 72953,  73354) |* 
+Info: [ 73354,  73755) |** 
+Info: [ 73755,  74156) |** 
+Info: [ 74156,  74557) |*** 
+Info: [ 74557,  74958) |** 
+Info: [ 74958,  75359) |**** 
+Info: [ 75359,  75760) |** 
+Info: [ 75760,  76161) |** 
+Info: [ 76161,  76562) |* 
+Info: [ 76562,  76963) |** 
+Info: [ 76963,  77364) |*** 
+Info: [ 77364,  77765) |*** 
+Info: [ 77765,  78166) |** 
+Info: [ 78166,  78567) | 
+Info: [ 78567,  78968) | 
+Info: [ 78968,  79369) |*** 
+
+Info: Program finished normally.

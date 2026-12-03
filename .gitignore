@@ -1,0 +1,6 @@
+oss-cad-suite*/
+*.tgz
+
+swo-venv/
+
+*.exe
