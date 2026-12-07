@@ -1,4 +1,4 @@
-# Lab 4: neuron w sprzęcie — sprawozdanie zespołu ___ (grupa ___)
+# Lab 4: neuron w sprzęcie — sprawozdanie zespołu Hubert Wierzbicki, Maria Pichór (grupa 2)
 
 Na UPEL jedno archiwum .zip na zespół: ten plik uzupełniony + `siec_sek.v` (+ `przemiatanie.png`); nazwiska w nazwie archiwum. Tabele i przewidywanie wypełnij na zajęciach; odpowiedzi ❓ możesz dopisać w domu, do terminu.
 
@@ -30,18 +30,18 @@ Odpowiedzi ❓ B (5–7):
 
 ## C. Płytka
 
-**Przewidywanie (zapisane przed pomiarem, godzina: ___):**
+**Przewidywanie (zapisane przed pomiarem, godzina: 19:30):**
 
 | | moja sieć (1 MAC) | płytka R (8 MAC) |
 |---|---|---|
-| transmisja [ms] | | |
-| liczenie [ms] | | |
-| USB + system [ms] (założenie) | | |
-| **razem [ms]** | | |
+| transmisja [ms] | 9.29 | 9.29 |
+| liczenie [ms] | 0.21 | 0.03 |
+| USB + system [ms] (założenie) | 6.00 | 6.00 |
+| **razem [ms]** | **15.50** | **15.32** |
 
-Przewiduję różnicę: ___ ms, czyli ___ % czasu odpowiedzi.
+Przewiduję różnicę: 0,18 ms, czyli 1,2 % czasu odpowiedzi.
 
-Bitstream na płytce: własny `siec_<inicjały>.bin` / ~~prowadzącego~~ (skreśl). System i laptop: ___. Port: ___.
+Bitstream na płytce: własny `siec_<inicjały>.bin` / ~~prowadzącego~~ (skreśl). System i laptop: Windows, ASUS TUF Gaming A15 FA506II (Ryzen 5 4600H, 8 GB RAM). Port: COM9.
 
 Wydruk `python cyfry_lab4.py test` (moja sieć), od linii „200 cyfr” do linii `TABLICA` włącznie:
 
@@ -73,9 +73,11 @@ Mediana powyżej 13 ms: najpewniej sterownik USB czeka na zapełnienie paczki (l
 TABLICA;FPGA;IceBreaker iCE40UP5K, 8 MAC w DSP (siec_cyfry, pokaz 4), 12 MHz, przez UART 115200, Windows;wsad=1;opoznienie_us=15615;przepustowosc_1_s=63;liczenie_us=31,7;transmisja_us=9288;reszta_us=6295
 ```
 
-Wiersz w tablicy wyników wpisany: tak / nie (dla płytki R: tak / nie).
+Wiersz w tablicy wyników wpisany: tak / ~~nie~~ (dla płytki R: tak / ~~nie~~).
 
 Odpowiedzi ❓ C (8–9):
+8. Zmierzone czasy różnią się od przewidzianych o +0,08 ms oraz +0,30 ms. Liczenie i transmisja zgadzają się z rachunkiem, więc całą różnicę tłumaczy składowa USB + system (wyszła 6,09 ms i 6,30 ms zamiast założonych 6,00 ms). Samo liczenie to 1,3 % czasu odpowiedzi dla 1 MAC-a i 0,2 % dla 8 MAC-ów.
+9. Różnica median (-0,04 ms) nie zgadza się z różnicą z taktów (płytka R powinna być szybsza), wyszła minimalnie ujemna. Zysk ginie w dużym rozrzucie pomiarów (kilka ms między min a max) oraz przez sterownik USB na Windowsie, który wstrzymuje małe paczki danych. Przy porcie szeregowym 8 MAC-ów nie ma więc to sensu, ale gdyby piksele trafiały prosto na nóżki, to wąskim gardłem byłoby liczenie i 8 MAC-ów dałoby pełne znaczne przyspieszenia.
 
 ## D. Cena bitu (`przemiatanie.py`)
 
@@ -91,6 +93,8 @@ Odpowiedzi ❓ C (8–9):
 | 2 | 0 | 82 | 81 | 2 | 4736 | 2 |
 
 Odpowiedzi ❓ D (10–11):
+10. Sieć zaczyna trochę tracić przy 3 bitach (188/200), a wyraźniejsza zmiana zaczyna się przy 2 bitach gdzie jest tylko 82/200. To dokładnie ta sama krzywa co linia ze slajdu na wykłądzie, bo używamy tej samej sieci z lab 1, tych samych cyfr i stałych aktywacji. Przy 2 bitach jest tak źle, bo przyjmuje ona co najwyżej 4 różne wartości (−2, −1, 0, 1), a to niszczy proporcje pomiędzy wagami.
+11. Wagi 4-bitowe zmniejszyłyby pamięć wag (z 5 do 3 BRAM) oraz mnożarkę z LUT-ów (jej koszt rośnie jak B^2, więc zmniejszenie wag z 8 do 4 bitów przy 8-bitowym wejściu zmniejsza ją dwukrotnie). Nie zmieniłaby soę liczba bloków DSP ani reszta układu. Przesunięcie K spada z 6 do 2, bo 4-bitowe wagi całkowite są 16 razy mniejsze niż 8-bitowe.
 
 ## Dodatkowe (jeśli robione)
 
