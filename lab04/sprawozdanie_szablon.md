@@ -4,11 +4,15 @@ Na UPEL jedno archiwum .zip na zespół: ten plik uzupełniony + `siec_sek.v` (+
 
 ## A. Sieć z jednym MAC-iem
 
-Moje przewidywanie liczby taktów na cyfrę (pytanie 1, **przed** testem), z rachunkiem: ___
+Moje przewidywanie liczby taktów na cyfrę (pytanie 1, **przed** testem), z rachunkiem: 32\*(64+3) + 10\*(32+3) = 2494.
 
 Test `test_siec.py`: `TESTS=3 PASS=3`; taktów na cyfrę: 2494. Test `test_siec.py rown`: taktów na cyfrę: 380.
 
 Odpowiedzi ❓ A (1–4):
+1. Na neuron warstwy 1: 32\*(64+3) =2144, na neuron warstwy 2: 10\*(32+3) = 350, w sumie 2494 takty. Na takty składają się mnożenie (64\*32+32\*10 = 2368) i narzut automatu (32\*3+10\*3 = 126). Test wyszedł zgodnie z obliczeniami. Wersja z 8 MACami potrzebuje 380 taktów (przyspieszenie 6,5x).
+2. Bez opóźnienia licz włączyłby się o jeden takt za wcześnie (gdy z pamięci idą jeszcze nieaktualne dane) i wyłączył o jeden takt za wcześnie (gdy pojawia się ostatnia waga). Przez to układ zsumowałby 63 pierwsze pary wag i wejść, ale pominąłby ostatnią parę. Jest to najgorszy błąd, ponieważ większość iloczynów liczona jest poprawnie, więc błąd jest trudny do wykrycia.
+3. Gdyby wejście miało 8 bitów ze znakiem, liczba 200 (która w zapisie binarnym zaczyna się od jedynki) zostałaby potraktowana jako wartość ujemna, czyli -56. Zepsułoby to wyłącznie drugą warstwę sieci (gdzie aktywacje mieszczą się w przedziale 0–255), podczas gdy pierwsza warstwa działałaby poprawnie, bo jasności pikseli na wejściu nie przekraczają 127. Test 1 by tego nie wykrył, ponieważ sprawdza on tylko wyjście z pierwszej warstwy, która używa wyłącznie małych liczb.
+4. Po przesunięciu o 6 miejsc w prawo (czyli podzieleniu na 2^6=64) 11201 daje 175, dlatego dla danych ze zbioru nasycenie do 255 nigdy nie zadziała. Zabezpieczenie to chroni układ przed danymi spoza zbioru (np. gdy w trybie rysuj użytkownik narysuje bardzo grubą linię maksymalnie pobudzającą neuron), gdzie wynik mógłby przekroczyć 255. Bez tego przycięcia doszłoby do przepełnienia i tzw. zawinięcia się 8-bitowej liczby (np. z 260 zrobiłoby się 4), przez co silne pobudzenie neuronu zamieniłoby się w niemal zerowe.
 
 ## B. Synteza (`raport.py tabela`)
 
@@ -20,6 +24,9 @@ Odpowiedzi ❓ A (1–4):
 | 8 MAC (siec_cyfry), LUT-y | 3666 | 835 | 3512 | 421 | 0 | 10 | 21.2 | 380 | 31.7 µs | 17.9 µs |
 
 Odpowiedzi ❓ B (5–7):
+5. Bloki DSP przejmują tylko mnożenie, więc pozostałe 1 499 komórek w wersji 1-MAC (oraz 1 849 w wersji 8-MAC) zajmują pozostałe moduły układu: odbiornik i nadajnik UART, automat stanów, liczniki adresów, układ postprocessingu (dodawanie biasu, ReLU, przesunięcie, saturacja do 255) oraz komparator argmax. Różnica między wersją 8-MAC a 1-MAC (350 komórek) wynika głównie z dodatkowych 7 akumulatorów (ok. 200 przerzutników więcej) oraz logiki rozdzielającej dane. W wersji 8-MAC przy odczycie wyników trzeba wybrać jeden z 8 akumulatorów za pomocą multipleksera 8-do-1 co kosztuje około 70-100 komórek logicznych.
+6. Wszystkie 2 368 wag po 8 bitów zajmują razem 18 944 bity, więc teoretycznie mieszczą się w minimum 5 blokach po 4 096 bitów. Wersja z 1 MAC-iem rzeczywiście zużywa 5 bloków na wagi (plus 2 na piksele i aktywacje, co daje 7 z tabeli), bo w jednym takcie pobiera tylko jedną wagę. Wersja z 8 MAC-ami potrzebuje ich więcej (aż 8 na wagi, czyli 10 łącznie), ponieważ musi pobrać 8 wag naraz w jednym takcie - a żeby złożyć tak szerokie połączenie z wąskich bloków pamięci, część miejsca w środku pozostaje niewykorzystana.
+7. Przy zwykłym zegarze 12 MHz układ z 1 MAC-iem liczy cyfrę w 207,8 µs (ok. 4 812 cyfr na sekundę), a z 8 MAC-ami w 31,7 µs (ok. 31 546 cyfr na sekundę). Przy maksymalnej częstotliwości FMax(ok. 22 MHz) czas ten skraca się mniej więcej o połowę - do 110,4 µs (ok. 9 058 cyfr/s) dla 1 MAC-a i 17,1 µs (ok. 58 480 cyfr/s) dla 8 MAC-ów. Porównując wiersze z blokami DSP i bez nich (1,722 - 1,499 = 223), widać, że jedna mnożarka zbudowana ze zwykłych komórek logicznych kosztuje około 223-227 komórek, co zgadza się z wynikami z lab 3.
 
 ## C. Płytka
 
@@ -92,3 +99,8 @@ Które: ___. Liczby / wydruki / wyjaśnienie:
 ## Co nie zadziałało, ile czasu zajęło co
 
 (Pomaga mi ustawić następne zajęcia: ile minut luka A1, ile A2, ile czekania przy stanowisku.)
+A1 - 25 min
+A2 - 20 min
+B - 5 min
+C - 15 min (nie trzeba było czekać na płytkę)
+D - 5 min
