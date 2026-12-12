@@ -4,3 +4,15 @@ oss-cad-suite*/
 swo-venv/
 
 *.exe
+
+# A4: llama.cpp (duże pliki, nie do repo)
+*.gguf
+llama-b*-bin-*.zip
+cudart-llama-*.zip
+/cpu/
+/cuda/
+
+# narzędzia pobrane lokalnie
+oss-cad-suite-*.tgz
+oss-cad-suite-*/
+*.exe
