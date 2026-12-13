@@ -43,17 +43,26 @@ Pomiar: Qwen2.5-1.5B-Instruct (q4_0 i q8_0) w `llama-bench`, polecenie 512 token
 
 Uwagi: w Windows PowerShell 5.1 użyj `| Out-File -Encoding utf8` zamiast `>` (inaczej plik będzie w UTF-16). Komunikat o braku rdzeni tensorowych w GTX 1650 Ti jest normalny. Pierwszy test na zimnej karcie GPU może mieć duży rozrzut.
 
-## Laptop 2: TODO (system i sprzęt: ____)
+## Laptop 2: MacBook Air 2026 (macOS, Apple M5, 16 GB RAM)
 
-Te same kroki co dla laptopa 1, z paczkami z tabeli poniżej. Zapisz: model CPU i GPU, typ i liczbę kanałów RAM (przepustowość ze specyfikacji, ze źródłem), wolny RAM przed startem.
+1. Pobierz i rozpakuj do jednego folderu (`llama-b12380`, w folderze projektu), z strony wydania b12380:
+   - `llama-b12380-bin-macos-arm64.tar.gz` (jeden plik obsługuje obliczenia na CPU oraz na GPU przez Metal).
+2. Odblokuj i sprawdź kartę: `cd llama-b12380`, potem `xattr -dr com.apple.quarantine .` oraz `./llama-bench --list-devices` (ma być `MTL0: Apple M5`).
+3. Zapisz wolny RAM (Monitor aktywności → Pamięć → „Pamięć fizyczna” minus „Pamięć użyta”). Dla q8_0 potrzeba ponad 2 GB, u nas było 7,28 GB (16,00 GB fizycznej, 8,72 GB użytej, Swap: 646,0 MB).
+4. Pomiar CPU (z folderu `llama-b12380`):
+```
+./llama-bench -m qwen2.5-1.5b-instruct-q4_0.gguf -m qwen2.5-1.5b-instruct-q8_0.gguf -p 512 -n 128 -r 5 -ngl 0 -nopo 1 -o csv > laptop2_cpu.csv
+```
 
-| System | CPU | GPU |
-|---|---|---|
-| Windows | `llama-b12380-bin-win-cpu-x64.zip` | NVIDIA: `...win-cuda-12.4-x64.zip` + `cudart-...`; Intel/AMD: `...win-vulkan-x64.zip` |
-| macOS (Apple M) | `llama-b12380-bin-macos-arm64.tar.gz` (CPU i Metal w jednym) | jak obok |
-| Linux | `llama-b12380-bin-ubuntu-x64.tar.gz` | `...ubuntu-vulkan-x64.tar.gz` |
+5. Przerwa 3 minuty. Pomiar GPU (z folderu `llama-b12380`):
+```
+./llama-bench -m qwen2.5-1.5b-instruct-q4_0.gguf -m qwen2.5-1.5b-instruct-q8_0.gguf -p 512 -n 128 -r 5 -ngl 99 -o csv > laptop2_gpu.csv
+```
 
-Komendy pomiaru: jak w kroku 4 i 5, z nazwami `laptop2_cpu.csv` i `laptop2_gpu.csv` (`-ngl 0 -nopo 1` dla CPU, `-ngl 99` dla GPU). Na Linuksie i macOS zamiast `Out-File` wystarczy `> plik.csv`.
+6. Powtórz kroki 4 i 5 do plików `*_v2.csv` (sprawdzenie powtarzalności i throttlingu).
+7. Kontrola: `python3 -c "import csv; r=list(csv.DictReader(open('laptop2_cpu.csv'))); print('\n'.join(str({k:x[k] for k in ['model_filename','model_size','n_threads','n_prompt','n_gen','avg_ts','stddev_ts']}) for x in r))"` (4 wiersze na plik).
+
+Uwagi: MacBook Air nie ma wentylatora, więc 3-minutowa przerwa przed testem GPU zapobiega throttlingowi termicznemu.
 
 ## Colab T4
 
