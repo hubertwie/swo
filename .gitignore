@@ -15,4 +15,4 @@ cudart-llama-*.zip
 # narzędzia pobrane lokalnie
 oss-cad-suite-*.tgz
 oss-cad-suite-*/
-*.exe
+*.exe.DS_Store
