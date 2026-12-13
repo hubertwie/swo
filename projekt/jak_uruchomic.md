@@ -15,7 +15,7 @@ Pomiar: Qwen2.5-1.5B-Instruct (q4_0 i q8_0) w `llama-bench`, polecenie 512 token
 ## Wspólne dla wszystkich maszyn
 
 - Ta sama wersja programu: **llama.cpp build b12380** (https://github.com/ggml-org/llama.cpp/releases/tag/b12380).
-- Modele (pobierz do jednego folderu; w PowerShellu `curl.exe`, nie `curl`):
+- Modele (pobierz do jednego folderu; na Windowsie `curl.exe`, na MacOS `curl`):
   ```
   curl.exe -L -o qwen2.5-1.5b-instruct-q4_0.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_0.gguf
   curl.exe -L -o qwen2.5-1.5b-instruct-q8_0.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q8_0.gguf
