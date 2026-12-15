@@ -1,18 +1,20 @@
 # Lab 5: sprawozdanie
 
-**Zespół (inicjały jak w tablicy wyników):** ___ · **Grupa:** ___ · **Data zajęć:** ___
+**Zespół (inicjały jak w tablicy wyników):** HW+MP · **Grupa:** 2· **Data zajęć:** 15.12.2026
 **Laptop:** system operacyjny ___, Python ___ · **Płytka nr:** ___ · **Gniazdo:** USB / UART · **Port:** ___
 **Miernik USB:** własny pomiar / odczyt od zespołu ___ (wariant ___, zegar ___ MHz)
 
-## A2. Przewidywanie (wypełnione PRZED `warianty`; godzina zapisu: ___)
+## A2. Przewidywanie (wypełnione PRZED `warianty`; godzina zapisu: 19:00)
 
 | Wariant | Taktów na MAC (założenie) | Taktów na cyfrę (rachunek) | Czas przy 240 MHz |
 |---|---|---|---|
-| `i` int8 w C | | | |
-| `f` float32 | | | |
-| `n` ESP-NN: warstwa 1 ___ taktu/MAC × 2 048 + warstwa 2 jak `i` | | | |
+| `i` int8 w C | 4 | 9 472 | 39,5 µs|
+| `f` float32 |4 | 9 472 | 39,5 µs|
+| `n` ESP-NN: warstwa 1 0,45 taktu/MAC × 2 048 + warstwa 2 jak `i` | 0,93| 0,45 * 2048 + 4 * 320 = 2 202| 9,2 µs|
 
-Przewidywane przyspieszenie `n` względem `i` (Amdahl): ___×. Przewidywany czas odpowiedzi przez USB na jedną cyfrę: ___ ms (gniazdo ___).
+dla i: zakres 3-6 taktów/MAC - przyjmuje 4.
+dla f: przewidujemy taką sam czas odpowiedzi co dla i
+Przewidywane przyspieszenie `n` względem `i` (Amdahl): 4,3×. Przewidywany czas odpowiedzi przez USB na jedną cyfrę: 3 ms (gniazdo USB).
 
 ## B. Cztery warianty (`python cyfry_lab5.py warianty`, 240 MHz, 50 cyfr)
 
