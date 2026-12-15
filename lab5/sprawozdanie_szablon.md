@@ -91,6 +91,16 @@ TABLICA;ESP32-S3;ESP32-S3 240 MHz, int8, ESP-NN zoptymalizowany PIE (warstwa 1) 
 | 160 | | | | |
 | 240 | | | | |
 
+Płytka odpowiada na porcie COM10
+Wariant n (int8, ESP-NN zoptymalizowany PIE (warstwa 1) + C), 50 cyfr na zegar
+zegar    takty (mediana)  µs (mediana)   cyfr/s       przez USB (ms)
+80       5645             78.0           12821        7.48          
+160      5977             41.0           24390        4.68          
+240      6567             31.0           32258        3.61          
+
+Takty na cyfrę nie zależą od zegara (ta sama praca), czas = takty / zegar. Moc zmierz osobno dla każdego zegara w trybie `moc --mhz …`.
+
+
 ## C2. Przewidywanie energii (wypełnione PRZED `moc`; godzina zapisu: 19:28)
 
 Najtańsza cyfra, cała płytka: 240 MHz, bo czas obliczeń jest 3× krótszy niż przy 80 MHz, a całkowity prąd płytki spada ok. 2-krotnie. Najtańsza cyfra ponad bezczynność: 240 MHz, bo przy 3× krótszym czasie dostajemy niemal identyczną energię dynamiczną.Stosunek energii „cała płytka” / „ponad bezczynność” przy 240 MHz: ok. 2,4×.
