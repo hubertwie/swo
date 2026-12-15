@@ -1,0 +1,22 @@
+# Lab 5: ESP32-S3, ESP-IDF v5.5
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+# flash: 2 MB wystarcza na każdy moduł (N8R8, N16R8, klony); aplikacja ma ok. 300 kB
+CONFIG_ESPTOOLPY_FLASHSIZE_2MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP=y
+# zmiana zegara w czasie pracy (komenda `c`) wymaga esp_pm
+CONFIG_PM_ENABLE=y
+# pętla ciągła `b` trwa dziesiątki sekund w zadaniu main: bez watchdoga zadania bezczynnego
+CONFIG_ESP_TASK_WDT_INIT=n
+# konsola systemowa (logi startowe) na UART0; nasza konsola działa równolegle na UART0 i natywnym USB
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+# bez PSRAM: nie każdy klon ją ma, a sieć zajmuje 12 kB
+CONFIG_SPIRAM=n
+# ESP-NN: wersja zoptymalizowana (asembler PIE), zaokrąglanie zgodne z TFLite (bit w bit z modelem)
+CONFIG_NN_OPTIMIZED=y
+CONFIG_NN_SKIP_NUDGE=n
+# kompilacja z optymalizacją (jak -O2 w lab 1); bez tego pętle w C byłyby 3-5× wolniejsze
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_FREERTOS_HZ=100
