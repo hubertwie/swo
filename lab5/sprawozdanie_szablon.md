@@ -91,10 +91,9 @@ TABLICA;ESP32-S3;ESP32-S3 240 MHz, int8, ESP-NN zoptymalizowany PIE (warstwa 1) 
 | 160 | | | | |
 | 240 | | | | |
 
-## C2. Przewidywanie energii (wypełnione PRZED `moc`; godzina zapisu: ___)
+## C2. Przewidywanie energii (wypełnione PRZED `moc`; godzina zapisu: 19:28)
 
-Najtańsza cyfra, cała płytka: ___ MHz, bo ___. Najtańsza cyfra ponad bezczynność: ___ MHz, bo ___.
-Stosunek energii „cała płytka” / „ponad bezczynność” przy 240 MHz: ok. ___×.
+Najtańsza cyfra, cała płytka: 240 MHz, bo czas obliczeń jest 3× krótszy niż przy 80 MHz, a całkowity prąd płytki spada ok. 2-krotnie. Najtańsza cyfra ponad bezczynność: 240 MHz, bo przy 3× krótszym czasie dostajemy niemal identyczną energię dynamiczną.Stosunek energii „cała płytka” / „ponad bezczynność” przy 240 MHz: ok. 2,4×.
 
 ## C3. Pomiar mocy (`moc --wariant n --mhz 240` i `--mhz 80`)
 
