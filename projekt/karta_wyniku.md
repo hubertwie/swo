@@ -26,8 +26,8 @@ Ile tokenów na sekundę daje model Qwen2.5-1.5B (q4_0 i q8_0) w llama.cpp na dw
 | Laptop 2 CPU | pp512 | 292 | 432,2 $\pm$ 2,26 | 292 | 409,0 $\pm$ 5,30 |
 | Laptop 2 GPU | tg128 | 143 | 116,5 $\pm$ 0,63 | 81 | 74,0 $\pm$ 1,24 |
 | Laptop 2 GPU | pp512 | 2110 | 3003,4 $\pm$ 9,95 | 2110 | 2831,2 $\pm$ 28,77 |
-| Colab T4 | tg128 | ____ | ____ | ____ | ____ |
-| Colab T4 | pp512 | ____ | ____ | ____ | ____ |
+| Colab T4 | tg128 | 300 | ____ | 170 | ____ |
+| Colab T4 | pp512 | 2600 | ____ | 2600 | ____ |
 
 ### Moc: 
 
