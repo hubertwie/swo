@@ -1,4 +1,4 @@
-# A4: jak uruchomić pomiar (llama.cpp, tokeny/s)
+# Jak uruchomić pomiar (llama.cpp, tokeny/s)
 
 Pomiar: Qwen2.5-1.5B-Instruct (q4_0 i q8_0) w `llama-bench`, polecenie 512 tokenów (pp512), odpowiedź 128 tokenów (tg128), 5 powtórzeń. Wynik w tokenach na sekundę (średnia ± odchylenie standardowe). Karta wyniku: `karta_wyniku_A4.md`.
 
@@ -6,11 +6,16 @@ Pomiar: Qwen2.5-1.5B-Instruct (q4_0 i q8_0) w `llama-bench`, polecenie 512 token
 
 | Plik | Co to |
 |---|---|
-| `laptop1_cpu.csv`, `laptop1_gpu.csv` | laptop 1, seria 1 (surowe wyniki) |
-| `laptop1_cpu_v2.csv`, `laptop1_gpu_v2.csv` | laptop 1, seria 2 (główna) |
-| `laptop2_*.csv`, `t4_*.csv` | TODO: laptop 2 i Colab T4 |
-| `llama_tablica.py` | zamienia CSV na wiersze do tablicy wyników |
-| `karta_wyniku_A4.md` | karta wyniku (1 strona) |
+| `laptop1_cpu.csv`, `laptop1_gpu.csv`, `laptop1_cpu_v2.csv`, `laptop1_gpu_v2.csv` | laptop 1, surowe wyniki: seria 1 i seria 2 (główna) |
+| `laptop2_cpu.csv`, `laptop2_gpu.csv`, `laptop2_cpu_v2.csv`, `laptop2_gpu_v2.csv` | laptop 2 (MacBook), seria 1 i seria 2 (główna) |
+| `t4_gpu.csv`, `t4_gpu_v2.csv` | Colab T4, seria 1 i seria 2 (główna) |
+| `A4_T4_llama_bench.ipynb` | notebook z Colaba (pomiar i moc) |
+| `projekt/instrukcje_otrzymane/llama_tablica.py` | otrzymany plik zamieniający CSV na wiersze do tablicy wyników |
+| `projekt/instrukcje_otrzymane/README_A4_llama_cpp.md` | instrukcja otrzymana |
+| `wykres_tg128.py`, `wykres_tg128.png` | wykres do karty wyniku |
+| `karta_wyniku.md` | karta wyniku |
+
+Do repozytorium nie dodajemy modeli `.gguf`, paczek ZIP programu ani folderów `cpu` i `cuda` (są w `.gitignore`).
 
 ## Wspólne dla wszystkich maszyn
 
@@ -21,7 +26,7 @@ Pomiar: Qwen2.5-1.5B-Instruct (q4_0 i q8_0) w `llama-bench`, polecenie 512 token
   curl.exe -L -o qwen2.5-1.5b-instruct-q8_0.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q8_0.gguf
   ```
 - Przed pomiarem: zasilacz podłączony, tryb wydajności, zamknięte inne programy, zapisany wolny RAM.
-- Przerwa 3 minuty między pomiarami.
+- Przerwa 2-3 minuty między pomiarami.
 
 ## Laptop 1: ASUS TUF A15 (Windows, Ryzen 5 4600H, GTX 1650 Ti)
 
@@ -81,16 +86,30 @@ os.environ["PATH"] = BIN + ":" + os.environ["PATH"]
 ```
 Ma się pokazać Tesla T4. Modele pobierz komendami `curl` z początku (w Colab z `!` na początku linii).
 
-Pomiar (pierwszy przebieg wyrzuć: sterownik kompiluje kernele PTX przez kilka minut):
+Przed pomiarem zapisz warunki: `!nvidia-smi` i `!lscpu | head -20` (sterownik, wersja CUDA, procesor Colaba).
+
+Pomiar, seria 1 (jeśli pierwsze uruchomienie po instalacji trwa kilka minut, bo sterownik kompiluje kernele PTX, wyrzuć je):
 ```
 !llama-bench -m qwen2.5-1.5b-instruct-q4_0.gguf -m qwen2.5-1.5b-instruct-q8_0.gguf -p 512 -n 128 -r 5 -ngl 99 -o csv > t4_gpu.csv
 ```
-Moc i energia na token: skrypt z `nvidia-smi` z instrukcji prowadzącego (`-n 1024 -r 5`, średnia mocy bez pierwszych 10% próbek); wynik to oszacowanie od góry, napisz to przy liczbie. Jeśli CUDA się nie uruchamia, zbuduj llama.cpp w Colab według tej samej instrukcji (`-DCMAKE_CUDA_ARCHITECTURES=75`). Zapisz też procesor Colaba (`!lscpu | head -20`).
+Seria 2 (po ok. 2 minutach, osobna komórka, główny wynik):
+```
+!llama-bench -m qwen2.5-1.5b-instruct-q4_0.gguf -m qwen2.5-1.5b-instruct-q8_0.gguf -p 512 -n 128 -r 5 -ngl 99 -o csv > t4_gpu_v2.csv
+```
+Moc i energia na token: skrypt z `nvidia-smi` z instrukcji prowadzącego (`README_A4_llama_cpp.md`, sekcja 4; `-n 1024 -r 5`, średnia mocy bez pierwszych 10% próbek). Uruchom go osobno dla `qwen2.5-1.5b-instruct-q4_0.gguf` i dla `qwen2.5-1.5b-instruct-q8_0.gguf`, a po drugim dopisz linię z zegarem karty:
+```python
+print("średni zegar SM [MHz]:", round(statistics.mean(p[1] for p in probki[len(probki)//10:])),
+      "| użycie GPU [%]:", round(statistics.mean(p[2] for p in probki[len(probki)//10:])))
+```
+Wynik mocy to oszacowanie od góry (średnia obejmuje przerwy między powtórzeniami).
 
 ## Wiersze do tablicy wyników
 
 ```
-python llama_tablica.py laptop1_cpu_v2.csv --moc 45 --moc-skad O --sprzet "ASUS TUF A15, Ryzen 5 4600H"
-python llama_tablica.py laptop1_gpu_v2.csv --moc 30 --moc-skad O --sprzet "ASUS TUF A15, GTX 1650 Ti"
+python .\projekt\instrukcje_otrzymane\llama_tablica.py laptop1_cpu_v2.csv --moc 45 --moc-skad O --sprzet "ASUS TUF A15, Ryzen 5 4600H"
+python .\projekt\instrukcje_otrzymane\llama_tablica.py laptop1_gpu_v2.csv --moc 30 --moc-skad O --sprzet "ASUS TUF A15, GTX 1650 Ti"
+@TODO
+python .\projekt\instrukcje_otrzymane\llama_tablica.py t4_gpu_v2.csv --moc 67,4 --moc-skad Z --sprzet "Colab, Tesla T4"
+python .\projekt\instrukcje_otrzymane\llama_tablica.py t4_gpu_v2.csv --moc 66,4 --moc-skad Z --sprzet "Colab, Tesla T4"
 ```
-Moc: laptopy oszacowana (O), T4 zmierzona (Z, `--moc-skad Z`). Jeśli `-r` było inne niż 5: `--powtorzen N`.
+Moc: laptopy oszacowana (O), T4 zmierzona (Z). Skrypt wpisuje tę samą moc do wszystkich wierszy pliku, a moc mierzyliśmy osobno dla modeli: z pierwszego uruchomienia T4 bierz wiersze q4_0 (67,4 W), z drugiego wiersze q8_0 (66,4 W). Moc zmierzono w generowaniu (tg), więc dla wierszy pp jest to tylko przybliżenie. Przed zamknięciem karty pobierz t4_gpu.csv, t4_gpu_v2.csv i notebook (Plik → Pobierz → .ipynb).
