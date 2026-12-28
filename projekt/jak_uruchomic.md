@@ -1,6 +1,6 @@
 # Jak uruchomić pomiar (llama.cpp, tokeny/s)
 
-Pomiar: Qwen2.5-1.5B-Instruct (q4_0 i q8_0) w `llama-bench`, polecenie 512 tokenów (pp512), odpowiedź 128 tokenów (tg128), 5 powtórzeń. Wynik w tokenach na sekundę (średnia ± odchylenie standardowe). Karta wyniku: `karta_wyniku_A4.md`.
+Pomiar: Qwen2.5-1.5B-Instruct (q4_0 i q8_0) w `llama-bench`, polecenie 512 tokenów (pp512), odpowiedź 128 tokenów (tg128), 5 powtórzeń. Wynik w tokenach na sekundę (średnia ± odchylenie standardowe). Karta wyniku: `karta_wyniku.md`.
 
 ## Co jest w repozytorium
 
@@ -9,13 +9,13 @@ Pomiar: Qwen2.5-1.5B-Instruct (q4_0 i q8_0) w `llama-bench`, polecenie 512 token
 | `laptop1_cpu.csv`, `laptop1_gpu.csv`, `laptop1_cpu_v2.csv`, `laptop1_gpu_v2.csv` | laptop 1, surowe wyniki: seria 1 i seria 2 (główna) |
 | `laptop2_cpu.csv`, `laptop2_gpu.csv`, `laptop2_cpu_v2.csv`, `laptop2_gpu_v2.csv` | laptop 2 (MacBook), seria 1 i seria 2 (główna) |
 | `t4_gpu.csv`, `t4_gpu_v2.csv` | Colab T4, seria 1 i seria 2 (główna) |
-| `A4_T4_llama_bench.ipynb` | notebook z Colaba (pomiar i moc) |
+| `T4_llama_bench.ipynb` | notebook z Colaba |
 | `projekt/instrukcje_otrzymane/llama_tablica.py` | otrzymany plik zamieniający CSV na wiersze do tablicy wyników |
 | `projekt/instrukcje_otrzymane/README_A4_llama_cpp.md` | instrukcja otrzymana |
-| `wykres_tg128.py`, `wykres_tg128.png` | wykres do karty wyniku |
-| `karta_wyniku.md` | karta wyniku |
+| `projekt/wykres_tg128.py`, `projekt/wykres_tg128.png` | wykres do karty wyniku |
+| `projekt/karta_wyniku.md` | karta wyniku |
 
-Do repozytorium nie dodajemy modeli `.gguf`, paczek ZIP programu ani folderów `cpu` i `cuda` (są w `.gitignore`).
+Do repozytorium nie dodajemy modeli `.gguf`, paczek ZIP programu ani folderów `cpu` i `cuda` (są w `.gitignore`). Wykres: komenda `python wykres_tg128.py` zapisuje wykres_tg128.png
 
 ## Wspólne dla wszystkich maszyn
 
@@ -101,7 +101,7 @@ Moc i energia na token: skrypt z `nvidia-smi` z instrukcji prowadzącego (`READM
 print("średni zegar SM [MHz]:", round(statistics.mean(p[1] for p in probki[len(probki)//10:])),
       "| użycie GPU [%]:", round(statistics.mean(p[2] for p in probki[len(probki)//10:])))
 ```
-Wynik mocy to oszacowanie od góry (średnia obejmuje przerwy między powtórzeniami).
+Wynik mocy to oszacowanie od góry (średnia obejmuje przerwy między powtórzeniami). Przed zamknięciem karty pobierz t4_gpu.csv, t4_gpu_v2.csv i notebook (Plik → Pobierz → .ipynb).
 
 ## Wiersze do tablicy wyników
 
@@ -112,4 +112,4 @@ python .\projekt\instrukcje_otrzymane\llama_tablica.py laptop1_gpu_v2.csv --moc 
 python .\projekt\instrukcje_otrzymane\llama_tablica.py t4_gpu_v2.csv --moc 67,4 --moc-skad Z --sprzet "Colab, Tesla T4"
 python .\projekt\instrukcje_otrzymane\llama_tablica.py t4_gpu_v2.csv --moc 66,4 --moc-skad Z --sprzet "Colab, Tesla T4"
 ```
-Moc: laptopy oszacowana (O), T4 zmierzona (Z). Skrypt wpisuje tę samą moc do wszystkich wierszy pliku, a moc mierzyliśmy osobno dla modeli: z pierwszego uruchomienia T4 bierz wiersze q4_0 (67,4 W), z drugiego wiersze q8_0 (66,4 W). Moc zmierzono w generowaniu (tg), więc dla wierszy pp jest to tylko przybliżenie. Przed zamknięciem karty pobierz t4_gpu.csv, t4_gpu_v2.csv i notebook (Plik → Pobierz → .ipynb).
+Moc: laptopy oszacowana (O), T4 zmierzona (Z). Skrypt wpisuje tę samą moc do wszystkich wierszy pliku, a moc mierzyliśmy osobno dla modeli: z pierwszej komendy bierz wiersze q4_0 (67,4 W), z drugiej komendy q8_0 (66,4 W). Moc zmierzono w generowaniu (tg), więc dla wierszy pp jest to tylko przybliżenie.

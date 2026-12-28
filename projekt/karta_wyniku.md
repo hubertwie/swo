@@ -8,11 +8,12 @@ Ile tokenów na sekundę daje model Qwen2.5-1.5B (q4_0 i q8_0) w llama.cpp na dw
 
 ## Metoda
 
-- `llama-bench` (llama.cpp b12380), polecenie 512 tokenów, odpowiedź 128, 5 powtórzeń; wynik = średnia $\pm$ odchylenie stdandardowe. Kroki uruchomienia: `jak_uruchomic.md`.
+- `llama-bench` (llama.cpp b12380), polecenie 512 tokenów, odpowiedź 128, 5 powtórzeń; wynik = średnia $\pm$ odchylenie standardowe. Kroki uruchomienia: `jak_uruchomic.md`.
 - Maszyny: laptop 1 CPU/GPU (ASUS TUF A15, Ryzen 5 4600H, 1 kość DDR4-3200, GTX 1650 Ti), laptop 2 CPU/GPU (MacBook Air 2026, Apple M5 10-core CPU/GPU, 16 GB LPDDR5X zunifikowana 153 GB/s), Colab T4.
 - Przewidywanie: tg $\approx$ przepustowość / rozmiar modelu, pp $\approx$ szczyt FLOP/s / (2 · 1,54·10⁹).
 - Wolny RAM: laptop 1 - 3,4GB; laptop 2 - 7,28 GB (16,00 GB fizycznej, 8,72 GB użytej, swap 646 MB); Colab T4 - 14 807 MiB wolnej pamięci GPU
 - Warunki T4: Colab, Tesla T4 15 GB, sterownik 580.82.07, CUDA 13.0, program z CUDA 12.8, CPU Intel Xeon 2,0 GHz (2 wątki).
+- Wyniki w tabeli to seria 2 (powtórka po przerwie, pliki `*_v2.csv`). Seria 1 (pliki bez `_v2`) daje dla laptopa 1 i T4 podobne wartości, ale z większym rozrzutem dla pp q4_0 na GPU (laptop 1: $\pm$ 69, T4: $\pm$ 603), dlatego główna jest seria 2.
 
 ## Ile danych czyta model na jeden token
 
@@ -33,7 +34,9 @@ Przyjmujemy rozmiar modelu z `llama-bench` (model_size): 1 060 276 736 B dla q4_
 | Colab T4 | tg128 | 300 | 164,0 $\pm$ 0,3 | 170 | 105,6 $\pm$ 0,3 |
 | Colab T4 | pp512 | 2600 | 5430 $\pm$ 39 | 2600 | 5399 $\pm$ 101 |
 
-### Moc: 
+@TODO cos o tych sus wynikach na macu by trzeba dopisac gdzieś
+
+### Moc
 
 Laptop 1: CPU 45W (O, https://www.techpowerup.com/cpu-specs/ryzen-5-4600h.c2283), GPU 30W (O, limit z nvidia-smi)
 
@@ -67,3 +70,16 @@ plik .gguf na dysku -> wczytanie do RAM / VRAM (nie jest mierzone)
 Najwolniejszy jest etap generowania (tg), bo każdy token wymaga przeczytania wszystkich wag z pamięci.
 
 ## Wnioski
+
+@TODO i jakies co jest niepewne czy cos, nie wiem
+
+## Źródła liczb niezmierzonych
+
+- Rozmiary modeli (1,07 i 1,89 GB), liczba parametrów, wzory: instrukcja `README_A4_llama_cpp.md` i W3 sekcja 4.3
+- Karta modelu (osadzenia współdzielone, 1,54 mld parametrów, 28 warstw, 12 głowic Q i 2 KV): https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF
+- Laptop 1, RAM 25,6 GB/s: Menedżer zadań i `Get-CimInstance Win32_PhysicalMemory` (1 kość, 3200 MT/s)
+- Laptop 1, CPU: 6 rdzeni, 3,0 GHz, architektura Zen 2: https://www.techpowerup.com/cpu-specs/ryzen-5-4600h.c2283. AMD nie podaje FLOP/takt, więc 32 FLOP/takt w pojedynczej precyzji to wartość z opisu rdzenia Zen 2 w innym procesorze AMD: 2 jednostki FMA po 256 bitów i 16 FLOP/takt w podwójnej precyzji (https://people.montefiore.uliege.be/geuzaine/INFO0939/compenv/nic5), więc w pojedynczej jest dwa razy więcej
+- Laptop 1, GTX 1650 Ti, 192 GB/s i ok. 3 TFLOP/s (przewidywanie liczone z 1,4 GHz, specyfikacja daje boost 1485 MHz, czyli 3,04 TFLOP/s): https://www.gpu-monkey.com/en/gpu_group-nvidia_geforce_gtx_1650_ti_mobile_laptop_gpu
+- Moc laptopa 1: CPU 45 W https://www.techpowerup.com/cpu-specs/ryzen-5-4600h.c2283, GPU 30 W z `nvidia-smi` (pole Pwr:Cap)
+- Laptop 2 wszystko @TODO
+- T4 (256 bit, 320 GB/s, 70 W, boost 1590 MHz): https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-product-brief.pdf ; 2560 rdzeni CUDA i 8,1 TFLOPS: https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-datasheet.pdf
